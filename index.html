@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACCSA Member Registration</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#10091d;
+  color:white;
+}
+header{
+  text-align:center;
+  padding:30px 15px;
+  background:linear-gradient(135deg,#210b43,#7024c9);
+}
+.logo{font-size:45px}
+h1{font-size:25px;margin:8px 0}
+header p{color:#e3d1ff}
+main{
+  max-width:520px;
+  margin:25px auto;
+  padding:20px;
+}
+.card{
+  background:#211433;
+  border:1px solid #7737ba;
+  border-radius:15px;
+  padding:22px;
+}
+h2{color:#c69aff}
+label{
+  display:block;
+  margin-top:16px;
+  margin-bottom:7px;
+  font-weight:bold;
+}
+input,select,textarea{
+  width:100%;
+  padding:13px;
+  border:1px solid #9270b5;
+  border-radius:8px;
+  background:#fff;
+  color:#222;
+  font-size:16px;
+}
+button{
+  width:100%;
+  margin-top:22px;
+  padding:15px;
+  border:0;
+  border-radius:9px;
+  background:#8b35e8;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+button:active{background:#6720b8}
+#message{
+  margin-top:18px;
+  color:#baffc8;
+  line-height:1.5;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#c9b2e7;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">⚙️ &lt;/&gt;</div>
+  <h1>APP CREATORS COMMUNITY SA</h1>
+  <p>Dream it. Code it. Build it.</p>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Join Our Community</h2>
+    <p>Complete the form to apply for membership.</p>
+
+    <form id="registrationForm">
+      <label for="fullname">Full name</label>
+      <input id="fullname" type="text" required
+      placeholder="Enter your full name">
+
+      <label for="email">Email address</label>
+      <input id="email" type="email" required
+      placeholder="Enter your email">
+
+      <label for="phone">Phone number</label>
+      <input id="phone" type="tel"
+      placeholder="Enter your phone number">
+
+      <label for="location">Town or city</label>
+      <input id="location" type="text" required
+      placeholder="Where are you from?">
+
+      <label for="skills">Your coding experience</label>
+      <select id="skills" required>
+        <option value="">Choose one</option>
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Experienced</option>
+      </select>
+
+      <label for="interest">What interests you?</label>
+      <select id="interest" required>
+        <option value="">Choose your interest</option>
+        <option>App development</option>
+        <option>Game development</option>
+        <option>Web development</option>
+        <option>Learning to code</option>
+        <option>Working with other creators</option>
+      </select>
+
+      <button type="submit">SUBMIT APPLICATION</button>
+    </form>
+
+    <div id="message" role="status"></div>
+  </div>
+</main>
+
+<footer>
+  LEARN • CREATE • INNOVATE • TOGETHER<br>
+  APP CREATORS COMMUNITY SA
+</footer>
+
+<script>
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event){
+  event.preventDefault();
+  document.getElementById("message").textContent =
+  "Thank you! Your demo application has been completed. Online submission is not connected yet.";
+  this.reset();
+});
+</script>
+
+</body>
+  </html>
+  
