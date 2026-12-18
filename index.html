@@ -134,12 +134,31 @@ footer{
 </footer>
 
 <script>
-document.getElementById("registrationForm")
-.addEventListener("submit", function(event){
+document.getElementById("registrationForm").addEventListener("submit", async function(event) {
   event.preventDefault();
-  document.getElementById("message").textContent =
-  "Thank you! Your demo application has been completed. Online submission is not connected yet.";
-  this.reset();
+  const message = document.getElementById("message");
+  message.textContent = "Sending... Please wait.";
+  const data = {
+    fullName: document.getElementById("fullname").value,
+    email: document.getElementById("email").value,
+    phone: document.getElementById("phone").value,
+    province: document.getElementById("location").value,
+    location: document.getElementById("location").value,
+    skills: document.getElementById("skills").value,
+    interest: document.getElementById("interest").value
+  };
+  try {
+    await fetch("https://script.google.com/macros/s/AKfycbwARieXl96mJfcnmhwdHYcnIGiYqalfnD5kM8Gb1bf7Fx8TOG9ELZUgReLxj_KM_reLGg/exec", {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(data)
+    });
+    message.textContent = "Thank you! Your registration was sent.";
+    this.reset();
+  } catch (error) {
+    message.textContent = "Sorry, it did not send. Please try again.";
+  }
 });
 </script>
 
